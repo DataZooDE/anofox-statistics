@@ -27,6 +27,8 @@ Breaking changes are called out explicitly.
 
 ### Fixed
 
+- Telemetry obeys `enable_external_access = false`, and a telemetry server that hangs up no longer ends the process
+  (SIGPIPE on Linux and macOS). Nothing is sent from CI.
 - `docs/PERFORMANCE.md` named workload 02's statement `predict_agg`, a name removed in 0.10.0;
   it is `ols_fit_predict_agg`.
 
