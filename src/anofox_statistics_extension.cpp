@@ -4,7 +4,7 @@
 
 #include "duckdb.hpp"
 #include "duckdb/main/extension/extension_loader.hpp"
-#include "telemetry.hpp"
+#include "telemetry_duckdb.hpp"
 #include "anofox_statistics_banner.hpp"
 #include "contract.hpp"
 
@@ -68,6 +68,8 @@ void LoadInternal(ExtensionLoader &loader) {
     RegisterTelemetryOptions(loader);
 
     // Initialize and capture extension load event
+    // Before any event: none is sent while enable_external_access is false.
+    FollowExternalAccess(loader.GetDatabaseInstance());
     auto &telemetry = PostHogTelemetry::Instance();
     telemetry.SetAPIKey("phc_t3wwRLtpyEmLHYaZCSszG0MqVr74J6wnCrj9D41zk2t");
 
