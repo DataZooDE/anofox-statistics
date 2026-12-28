@@ -206,10 +206,10 @@ jobs:
   # The 2.0 wasm_threads builds before that had no shared memory, so a threaded
   # DuckDB-Wasm could not load them (ci-tools #453). wasm_mvp and wasm_eh stay.
   duckdb-200-build:
-    name: Build extension binaries (v2.0.0)
+    name: Build extension binaries (v2.0.1)
     uses: duckdb/extension-ci-tools/.github/workflows/_extension_distribution.yml@v2.0-cyanoptera
     with:
-      duckdb_version: v2.0.0
+      duckdb_version: v2.0.1
       ci_tools_version: v2.0-cyanoptera
       extension_name: anofox_statistics
       enable_rust: true
@@ -218,22 +218,22 @@ jobs:
       exclude_archs: ${{ (github.event_name != 'pull_request' || contains(github.event.pull_request.labels.*.name, 'full-ci')) && 'windows_amd64;windows_amd64_mingw;wasm_threads' || 'linux_arm64;linux_amd64_musl;osx_amd64;osx_arm64;windows_amd64;windows_amd64_mingw;windows_amd64_rtools;windows_arm64;wasm_mvp;wasm_eh;wasm_threads' }}
 
   duckdb-200-smoke-test:
-    name: Smoke test (v2.0.0)
+    name: Smoke test (v2.0.1)
     needs: duckdb-200-build
     uses: ./.github/workflows/_extension_smoke_test.yml
     with:
-      duckdb_version: v2.0.0
+      duckdb_version: v2.0.1
       extension_name: anofox_statistics
       exclude_archs: ${{ (github.event_name != 'pull_request' || contains(github.event.pull_request.labels.*.name, 'full-ci')) && 'windows_amd64;windows_amd64_mingw;wasm_threads' || 'linux_arm64;linux_amd64_musl;osx_amd64;osx_arm64;windows_amd64;windows_amd64_mingw;windows_amd64_rtools;windows_arm64;wasm_mvp;wasm_eh;wasm_threads' }}
 
   duckdb-200-deploy:
-    name: Deploy extension binaries (v2.0.0)
+    name: Deploy extension binaries (v2.0.1)
     needs: [duckdb-200-build, duckdb-200-smoke-test, duckdb-stable-windows-msvc-test]
     if: ${{ !cancelled() && needs.duckdb-200-smoke-test.result == 'success' && needs.duckdb-stable-windows-msvc-test.result == 'success' }}
     uses: ./.github/workflows/_extension_deploy.yml
     secrets: inherit
     with:
-      duckdb_version: v2.0.0
+      duckdb_version: v2.0.1
       ci_tools_version: v2.0-cyanoptera
       extension_name: anofox_statistics
       opt_in_archs: osx_amd64

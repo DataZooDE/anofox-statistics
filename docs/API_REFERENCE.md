@@ -1,6 +1,6 @@
 # Anofox Statistics Extension - API Reference
 
-**Version:** 0.17.0
+**Version:** 0.17.1
 **DuckDB versions:** v1.5.6 and v2.0
 **Backend:** Rust (anofox-regression 0.12, anofox-statistics 0.10, faer)
 

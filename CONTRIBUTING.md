@@ -45,7 +45,7 @@ The build produces:
   the loadable extension.
 
 Supported DuckDB versions are **v1.5.6** and **v2.0**. CI builds against
-v1.5.6 and DuckDB v2.0.0. The `duckdb` submodule pins the version used by a local build.
+v1.5.6 and DuckDB v2.0.1. The `duckdb` submodule pins the version used by a local build.
 
 ## Testing
 

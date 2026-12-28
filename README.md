@@ -212,7 +212,7 @@ Profiling shows that most of the query time is spent in DuckDB's `GROUP BY` mach
 
 ## Installation
 
-Supported DuckDB versions: **v1.5.6** and **v2.0** (release binaries are built against v1.5.6 and v2.0.0).
+Supported DuckDB versions: **v1.5.6** and **v2.0** (release binaries are built against v1.5.6 and v2.0.1).
 
 ### From the DataZoo extension repository (recommended)
 
@@ -640,7 +640,7 @@ If you use this extension in research, please cite:
   author  = {{DataZoo GmbH}},
   year    = {2026},
   url     = {https://github.com/DataZooDE/anofox-statistics},
-  version = {0.17.0}
+  version = {0.17.1}
 }
 ```
 
