@@ -39,13 +39,13 @@ description: >
   regression_metrics_by, ranking_metrics_by and data_quality_by. Use when the task is "fit one model per group" at scale,
   or "give me a coefficient / fit / residual / prediction table per group",
   rather than a single global fit.
-version: 0.17.0
+version: 0.17.1
 user-invocable: false
 ---
 
 # Anofox Statistics — Batch / Per-Group Fitting Cheat Sheet
 
-**Extension:** `anofox_statistics` v0.17.0 | **DuckDB:** v1.5.6 / v2.0
+**Extension:** `anofox_statistics` v0.17.1 | **DuckDB:** v1.5.6 / v2.0
 
 > **New in 0.15.0:** contract `*_by` outputs end with `row_order BIGINT` (display order per group). For incremental per-partition fits, store `ls_state_agg` states and refit with `*_fit_from_state(ls_state_combine_agg(state))`.
 >

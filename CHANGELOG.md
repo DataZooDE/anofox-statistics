@@ -10,6 +10,11 @@ Breaking changes are called out explicitly.
 
 ## [Unreleased]
 
+## [0.17.1] - 2026-12-28
+
+Builds for DuckDB v2.0.1 and a fix for a crash caused by telemetry. No new functions, and no
+behaviour changes to existing ones.
+
 ### Added
 
 - `scripts/check_plugin.py` (`make check-plugin`, run in the Doc-SQL Validation workflow):
@@ -31,6 +36,13 @@ Breaking changes are called out explicitly.
   (SIGPIPE on Linux and macOS). Nothing is sent from CI.
 - `docs/PERFORMANCE.md` named workload 02's statement `predict_agg`, a name removed in 0.10.0;
   it is `ols_fit_predict_agg`.
+
+### Changed
+
+- The DuckDB 2.0 binaries are built and tested against v2.0.1 instead of v2.0.0 (#388). DuckDB
+  loads a build for its own version only, so v2.0.0 keeps 0.17.0.
+- The DuckDB 2.0 build leaves out `wasm_threads`, which no longer links with Rust's prebuilt
+  standard library (#391). `wasm_mvp` and `wasm_eh` stay.
 
 ## [0.17.0] - 2026-11-07
 
@@ -1980,7 +1992,8 @@ Also: no telemetry from CI (detected CI environments send no events unless
 - Initial release: OLS, Ridge, WLS, RLS and Elastic Net regression as scalar
   and aggregate functions, plus diagnostics.
 
-[Unreleased]: https://github.com/DataZooDE/anofox-statistics/compare/v0.17.0...HEAD
+[Unreleased]: https://github.com/DataZooDE/anofox-statistics/compare/v0.17.1...HEAD
+[0.17.1]: https://github.com/DataZooDE/anofox-statistics/compare/v0.17.0...v0.17.1
 [0.17.0]: https://github.com/DataZooDE/anofox-statistics/compare/v0.16.0...v0.17.0
 [0.16.0]: https://github.com/DataZooDE/anofox-statistics/compare/v0.15.0...v0.16.0
 [0.15.0]: https://github.com/DataZooDE/anofox-statistics/compare/v0.14.0...v0.15.0

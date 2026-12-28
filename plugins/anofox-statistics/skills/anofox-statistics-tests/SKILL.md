@@ -47,13 +47,13 @@ description: >
   testing equivalence, measuring association/effect size, evaluating a
   classifier or forecast models, detecting data or embedding drift, monitoring a deployed model, or
   comparing distributions or survival in SQL.
-version: 0.17.0
+version: 0.17.1
 user-invocable: false
 ---
 
 # Anofox Statistics — Hypothesis Tests Cheat Sheet
 
-**Extension:** `anofox_statistics` v0.17.0 | **DuckDB:** v1.5.6 / v2.0 | Tests are **aggregates** — use with `GROUP BY` for per-segment tests.
+**Extension:** `anofox_statistics` v0.17.1 | **DuckDB:** v1.5.6 / v2.0 | Tests are **aggregates** — use with `GROUP BY` for per-segment tests.
 
 ## Gotchas
 
