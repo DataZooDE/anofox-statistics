@@ -10,6 +10,12 @@ Breaking changes are called out explicitly.
 
 ## [Unreleased]
 
+### Fixed
+
+- The DuckDB community listing leaves out `wasm_threads`, which cannot link Rust's prebuilt
+  standard library. That platform failed after the merge of 0.17.1 and held back the upload for
+  all others, so the community still served 0.17.0, for DuckDB 1.5.6 only.
+
 ## [0.17.1] - 2026-12-28
 
 Builds for DuckDB v2.0.1 and a fix for a crash caused by telemetry. No new functions, and no
